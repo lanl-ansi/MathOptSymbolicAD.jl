@@ -171,11 +171,6 @@ function _run_solution_benchmark(model, optimizer, backend)
     set_optimizer(model, optimizer)
     set_attribute(model, MOI.AutomaticDifferentiationBackend(), backend)
     optimize!(model)
-    println("Timing statistics")
-    nlp_block = MOI.get(unsafe_backend(model), MOI.NLPBlock())
-    println(" - ", nlp_block.evaluator.eval_constraint_timer)
-    println(" - ", nlp_block.evaluator.eval_constraint_jacobian_timer)
-    println(" - ", nlp_block.evaluator.eval_hessian_lagrangian_timer)
     return value.(all_variables(model))
 end
 
